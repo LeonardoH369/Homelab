@@ -2,6 +2,8 @@
 ! Editado antes de subirlo:
 !  - Los hashes de "enable secret" y "username" se reemplazaron por <REDACTED>
 !  - Se quitó el bloque "crypto pki certificate chain" (certificado autofirmado)
+!  - Se actualizó a mano el 2026-12-26 con cambios hechos después de esta salida:
+!    "no username admin", "no ip http server" y "no ip http secure-server"
 ! Para restaurar, cambia "5 <REDACTED>" por una contraseña nueva en cada línea.
 !
 ! Last configuration change at 00:17:14 UTC Mon Jan 2 2006 by leo
@@ -19,7 +21,6 @@ boot-end-marker
 !
 enable secret 5 <REDACTED>
 !
-username admin privilege 15 secret 5 <REDACTED>
 username leo privilege 15 secret 5 <REDACTED>
 no aaa new-model
 switch 1 provision ws-c3750x-24
@@ -131,8 +132,8 @@ interface Vlan1
  ip address 192.168.0.67 255.255.255.0
 !
 ip default-gateway 192.168.0.1
-ip http server
-ip http secure-server
+no ip http server
+no ip http secure-server
 !
 !
 !
